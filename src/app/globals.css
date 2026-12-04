@@ -1,0 +1,218 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ */
+/*  Design tokens — Dark Emerald (défaut) / Light Minimal              */
+/* ------------------------------------------------------------------ */
+:root,
+[data-theme="dark"] {
+  --c-base: #080b0a;
+  --c-panel: #111816;
+  --c-fg: #f2f5f3;
+  --c-muted: #c5d1cb;
+  --c-accent: #00c781;
+  --c-glow: #39ffb0;
+  --c-line: rgba(197, 209, 203, 0.14);
+  --c-on-accent: #04110c;
+  --c-danger: #ff8a8a;
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --c-base: #f2f5f3;
+  --c-panel: #e3eae6;
+  --c-fg: #0a1210;
+  --c-muted: #3e4f48;
+  --c-accent: #007a50;
+  --c-glow: #00935f;
+  --c-line: rgba(10, 18, 16, 0.16);
+  --c-on-accent: #f2f5f3;
+  --c-danger: #b42318;
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-base: var(--c-base);
+  --color-panel: var(--c-panel);
+  --color-fg: var(--c-fg);
+  --color-muted: var(--c-muted);
+  --color-accent: var(--c-accent);
+  --color-glow: var(--c-glow);
+  --color-line: var(--c-line);
+  --color-on-accent: var(--c-on-accent);
+  --color-danger: var(--c-danger);
+
+  --font-display: var(--font-space), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-tech: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Base                                                               */
+/* ------------------------------------------------------------------ */
+html {
+  background: var(--c-base);
+}
+
+body {
+  background: var(--c-base);
+  color: var(--c-fg);
+  font-family: var(--font-inter);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+::selection {
+  background: var(--c-accent);
+  color: var(--c-on-accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--c-glow);
+  outline-offset: 3px;
+}
+
+/* Grain léger pour casser les aplats */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.045;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+html.is-loading,
+html.is-loading body {
+  overflow: hidden;
+}
+
+/* Curseur personnalisé (souris uniquement, activé par JS) */
+html.has-cursor,
+html.has-cursor a,
+html.has-cursor button,
+html.has-cursor label,
+html.has-cursor select,
+html.has-cursor [role="button"] {
+  cursor: none;
+}
+html.has-cursor input,
+html.has-cursor textarea {
+  cursor: text;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Composants utilitaires                                             */
+/* ------------------------------------------------------------------ */
+@layer components {
+  .container-x {
+    width: 100%;
+    max-width: 90rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 4rem);
+  }
+
+  .section-y {
+    position: relative;
+    padding-block: clamp(5rem, 11vw, 9.5rem);
+  }
+
+  .text-outline {
+    color: transparent;
+    -webkit-text-stroke: 1px var(--c-fg);
+  }
+
+  .svg-origin {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .glow-blob {
+    background: radial-gradient(
+      closest-side,
+      color-mix(in srgb, var(--c-accent) 38%, transparent),
+      transparent
+    );
+    filter: blur(8px);
+  }
+
+  .grid-lines {
+    background-image:
+      linear-gradient(var(--c-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--c-line) 1px, transparent 1px);
+    background-size: 72px 72px;
+    mask-image: radial-gradient(ellipse 70% 60% at 60% 40%, #000 20%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 60% 40%, #000 20%, transparent 75%);
+    opacity: 0.55;
+  }
+
+  .orb-fallback {
+    border-radius: 9999px;
+    background:
+      radial-gradient(circle at 30% 28%, rgba(255, 255, 255, 0.55), transparent 28%),
+      radial-gradient(circle at 60% 65%, var(--c-glow), transparent 55%),
+      radial-gradient(circle at 50% 50%, var(--c-accent), color-mix(in srgb, var(--c-accent) 20%, #000) 80%);
+    box-shadow:
+      0 0 80px color-mix(in srgb, var(--c-accent) 45%, transparent),
+      inset 0 0 40px rgba(255, 255, 255, 0.15);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Animations CSS (légères)                                           */
+/* ------------------------------------------------------------------ */
+@keyframes float-y {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-14px) rotate(6deg); }
+}
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+@keyframes pulse-dot {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--c-glow) 60%, transparent); }
+  100% { box-shadow: 0 0 0 10px transparent; }
+}
+@keyframes scroll-line {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+@keyframes bars {
+  0%, 100% { transform: scaleY(0.3); }
+  50% { transform: scaleY(1); }
+}
+
+.anim-float { animation: float-y 7s ease-in-out infinite; }
+.anim-spin-slow { animation: spin-slow 22s linear infinite; }
+.anim-pulse-dot { animation: pulse-dot 1.8s ease-out infinite; }
+.anim-scroll-line { animation: scroll-line 1.8s ease-in-out infinite; }
+.anim-bars { animation: bars 1.2s ease-in-out infinite; transform-origin: bottom; }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
