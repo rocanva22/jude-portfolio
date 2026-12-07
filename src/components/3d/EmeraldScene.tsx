@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { Environment, Float, Lightformer, MeshTransmissionMaterial } from "@react-three/drei";
+import { Environment, Float, Lightformer } from "@react-three/drei";
 import * as THREE from "three";
 
 function Crystal({ light }: { light: boolean }) {
@@ -31,22 +31,20 @@ function Crystal({ light }: { light: boolean }) {
       <group ref={group}>
         <mesh>
           <icosahedronGeometry args={[1.3, 0]} />
-          <MeshTransmissionMaterial
-            backside
-            samples={light ? 3 : 6}
-            resolution={light ? 256 : 512}
-            thickness={0.7}
-            roughness={0.04}
-            transmission={1}
-            ior={1.45}
-            chromaticAberration={0.05}
-            anisotropicBlur={0.1}
-            distortion={0.12}
-            distortionScale={0.3}
-            temporalDistortion={0.08}
+          {/* Gemme émeraude facettée : réflexions de l'environnement, sans « transmission »
+              (le verre transmissif s'affichait en noir sur un canvas transparent). */}
+          <meshPhysicalMaterial
             color="#00c781"
-            attenuationColor="#00c781"
-            attenuationDistance={1.4}
+            emissive="#003d2a"
+            emissiveIntensity={0.7}
+            metalness={0.2}
+            roughness={0.06}
+            clearcoat={1}
+            clearcoatRoughness={0.04}
+            envMapIntensity={2}
+            flatShading
+            transparent
+            opacity={0.93}
           />
         </mesh>
         <mesh scale={0.42}>

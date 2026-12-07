@@ -15,6 +15,7 @@ export const FILTERS = [
 
 export type Filter = (typeof FILTERS)[number];
 export type Category = Exclude<Filter, "All">;
+export type GalleryItem = { src: string; alt: string; width: number; height: number; caption?: string };
 export type CoverVariant = "web" | "brand" | "poster" | "portfolio" | "ui" | "collage";
 
 export type Project = {
@@ -28,7 +29,8 @@ export type Project = {
   year?: string;
   role?: string;
   image?: string;
-  screens?: { desktop?: string; mobile?: string }; // captures pour les mockups de la page détaillée
+  screens?: { desktop?: string; mobile?: string; desktopRatio?: number; mobileRatio?: number }; // captures des mockups (ratio = largeur / hauteur)
+  gallery?: GalleryItem[]; // visuels supplémentaires affichés sur la page détaillée
   link?: string;
 };
 
@@ -41,14 +43,17 @@ export const projects: Project[] = [
     summary: "Conception visuelle et développement du site de Dynamique Innovation Service.",
     cover: "web",
     grid: "md:col-span-7",
-    year: "2026",
-    role: "Design et developpement frontend",
-    image: "/projects/dis-couverture.jpg",
+    image: "/projects/dis-cover.jpg",
+    link: "https://dis.perlenecommande.com",
     screens: {
-      desktop: "/projects/dis-ordinateur.jpg",
-      mobile: "/projects/dis-mobile.jpeg"
+      desktop: "/projects/dis-desktop.jpg",
+      mobile: "/projects/dis-mobile.jpg",
+      desktopRatio: 2.077,
+      mobileRatio: 0.518,
     },
-    link: "https://dis.perlenecommande.com/"
+    gallery: [
+      { src: "/projects/dis-maquette-figma.jpg", alt: "Maquette Figma du site vitrine de Dynamique Innovation Service", width: 671, height: 568, caption: "Maquette Figma de la page d’accueil" },
+    ],
   },
   {
     slug: "caresse-care",
@@ -58,6 +63,13 @@ export const projects: Project[] = [
     summary: "Identité visuelle et supports graphiques pour Caresse Care.",
     cover: "brand",
     grid: "md:col-span-5",
+    image: "/projects/caresse-cover.jpg",
+    gallery: [
+      { src: "/projects/caresse-harmattan.jpg", alt: "Affiche Caresse Care : L’harmattan arrive", width: 853, height: 1280 },
+      { src: "/projects/caresse-octobre-rose.jpg", alt: "Affiche Caresse Care : Octobre rose", width: 1024, height: 1280 },
+      { src: "/projects/caresse-inci.jpg", alt: "Affiche Caresse Care : Lire un INCI", width: 864, height: 1080 },
+      { src: "/projects/caresse-decembre.jpg", alt: "Affiche Caresse Care : Bon mois de Décembre", width: 510, height: 638 },
+    ],
   },
   {
     slug: "allo-patron",
@@ -67,6 +79,12 @@ export const projects: Project[] = [
     summary: "Création graphique pour Allo Patron.",
     cover: "poster",
     grid: "md:col-span-5",
+    image: "/projects/allopatron-cover.jpg",
+    gallery: [
+      { src: "/projects/allopatron-debut-semaine.jpg", alt: "Affiche Allo Patron : Bon début de semaine à tous", width: 1127, height: 1600 },
+      { src: "/projects/allopatron-weekend.jpg", alt: "Visuel Allo Patron : Bon week-end", width: 1080, height: 1080 },
+      { src: "/projects/allopatron-assistance.jpg", alt: "Affiche Allo Patron : Bon début de semaine", width: 906, height: 1280 },
+    ],
   },
   {
     slug: "jude-portfolio",
@@ -76,6 +94,14 @@ export const projects: Project[] = [
     summary: "Ce portfolio : direction artistique, interactions et développement frontend.",
     cover: "portfolio",
     grid: "md:col-span-7",
+    image: "/projects/portfolio-cover.jpg",
+    link: "https://jude-portfolio-eight.vercel.app",
+    screens: {
+      desktop: "/projects/portfolio-desktop.jpg",
+      mobile: "/projects/portfolio-mobile.jpg",
+      desktopRatio: 2.889,
+      mobileRatio: 0.585,
+    },
     year: "2026",
   },
   {
@@ -95,6 +121,13 @@ export const projects: Project[] = [
     summary: "Affiches, flyers et supports de communication.",
     cover: "collage",
     grid: "md:col-span-5",
+    image: "/projects/comm-cover.jpg",
+    gallery: [
+      { src: "/projects/comm-perlene-dg-mobile.jpg", alt: "Affiche Perlène DG Mobile", width: 1127, height: 1600 },
+      { src: "/projects/comm-promo-perlene.jpg", alt: "Affiche Spéciale promo Perlène WABAAA", width: 1127, height: 1600 },
+      { src: "/projects/comm-promo-pack.jpg", alt: "Visuel Spéciale promo Perlène : pack intégral", width: 1080, height: 1350 },
+      { src: "/projects/comm-recrutement.jpg", alt: "Affiche de recrutement : équipe créative et professionnelle", width: 410, height: 578 },
+    ],
   },
 ];
 

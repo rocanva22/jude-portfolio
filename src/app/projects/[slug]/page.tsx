@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 
 function Shot({ src, alt }: { src: string; alt: string }) {
   return (
-    <div className="relative h-full w-full">
+    <div className="absolute inset-0">
       <Image src={src} alt={alt} fill sizes="(min-width: 1024px) 60vw, 90vw" className="object-cover object-top" />
     </div>
   );
@@ -93,7 +93,7 @@ export default async function ProjectPage({ params }: Params) {
           </div>
         </dl>
 
-        <div className="mt-14 aspect-[16/10] overflow-hidden rounded-sm border border-line bg-panel md:aspect-[16/8]">
+        <div className="mt-14 aspect-[4/3] overflow-hidden rounded-sm border border-line bg-panel md:aspect-[16/10]">
           <ProjectCover variant={project.cover} title={project.name} image={project.image} priority sizes="100vw" />
         </div>
       </div>
@@ -103,15 +103,19 @@ export default async function ProjectPage({ params }: Params) {
         {caseStudySections.map((s) => (
           <section key={s.id} aria-labelledby={`cs-${s.id}`} className="grid gap-6 border-t border-line py-12 lg:grid-cols-12 lg:gap-12 lg:py-16">
             <h2 id={`cs-${s.id}`} className="font-display text-2xl font-bold sm:text-3xl lg:col-span-4">
-              <span className="lg:sticky lg:top-28 lg:block">{s.title}</span>
+              <span className="lg:sticky lg:top-28 lg:block">
+                {s.id === "mockups" && !isDigital ? "Visuels et supports" : s.title}
+              </span>
             </h2>
 
             <div className="lg:col-span-8">
               {s.id === "mockups" ? (
-                <div className="pb-8">
-                  {isDigital ? (
+                <div className="pb-4">
+                  {isDigital && (
                     <>
                       <DeviceMockups
+                        desktopRatio={project.screens?.desktopRatio}
+                        mobileRatio={project.screens?.mobileRatio}
                         desktop={
                           project.screens?.desktop ? (
                             <Shot src={project.screens.desktop} alt={`${project.name} — version ordinateur`} />
@@ -128,26 +132,46 @@ export default async function ProjectPage({ params }: Params) {
                         }
                       />
                       {!project.screens && (
-                        <Placeholder className="mt-14">
+                        <Placeholder className="mt-6">
                           Captures d&apos;écran ordinateur et smartphone : renseignez <code>screens</code> dans
                           src/data/projects.ts.
                         </Placeholder>
                       )}
                     </>
+                  )}
+
+                  {project.gallery && project.gallery.length > 0 ? (
+                    <div className={`columns-1 gap-4 sm:columns-2 ${isDigital ? "mt-14" : ""}`}>
+                      {project.gallery.map((g) => (
+                        <figure key={g.src} className="mb-4 break-inside-avoid">
+                          <Image
+                            src={g.src}
+                            alt={g.alt}
+                            width={g.width}
+                            height={g.height}
+                            sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 92vw"
+                            className="h-auto w-full rounded-sm border border-line"
+                          />
+                          {g.caption && <figcaption className="mt-2 font-tech text-sm text-muted">{g.caption}</figcaption>}
+                        </figure>
+                      ))}
+                    </div>
                   ) : (
-                    <>
-                      <div className="grid gap-4 sm:grid-cols-3">
-                        {[0, 1, 2].map((i) => (
-                          <div
-                            key={i}
-                            className="grid aspect-[4/5] place-items-center border border-dashed border-line px-4 text-center font-tech text-sm text-muted/70"
-                          >
-                            Visuel {i + 1} à ajouter
-                          </div>
-                        ))}
-                      </div>
-                      <Placeholder className="mt-6">{s.hint}</Placeholder>
-                    </>
+                    !isDigital && (
+                      <>
+                        <div className="grid gap-4 sm:grid-cols-3">
+                          {[0, 1, 2].map((i) => (
+                            <div
+                              key={i}
+                              className="grid aspect-[4/5] place-items-center border border-dashed border-line px-4 text-center font-tech text-sm text-muted/70"
+                            >
+                              Visuel {i + 1} à ajouter
+                            </div>
+                          ))}
+                        </div>
+                        <Placeholder className="mt-6">{s.hint}</Placeholder>
+                      </>
+                    )
                   )}
                 </div>
               ) : (
